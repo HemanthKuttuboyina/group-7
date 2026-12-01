@@ -42,7 +42,7 @@ Your team works in a strict **Red-Green-Refactor Ping-Pong Relay**:
 |                                                                                         |
 |  [Cycle 4 : Coverage & Quality Gate]                                                    |
 |    • All three engineers run: uv run pytest --cov=src --cov-branch                      |
-|    • Target: Reach >= 85% branch coverage!                                             |
+|    • Target: Reach >= 85% branch coverage!                                      |
 +-----------------------------------------------------------------------------------------+
 ```
 
