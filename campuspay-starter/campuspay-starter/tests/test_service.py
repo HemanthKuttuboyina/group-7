@@ -80,10 +80,14 @@ def test_notification_network_failure_handled(monkeypatch, empty_repo):
     monkeypatch.setattr(requests, "post", fake_failing_post)
     service = PaymentService(empty_repo)
 
-    with pytest.raises(NotificationFailedError, match="unreachable"):
+    with pytest.raises(
+        NotificationFailedError,
+        match="Failed to reach notification gateway",
+    ) as exc_info:
         service.send_payment_notification(
             "alice.epita", 1500, "Cafeteria lunch"
         )
+    assert isinstance(exc_info.value.__cause__, requests.exceptions.ConnectionError)
 
 
 def test_notification_http_500_raises(monkeypatch, empty_repo):
