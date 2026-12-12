@@ -40,4 +40,8 @@ def funded_repo(empty_repo):
     # bob = Wallet(student_id="bob.epita", balance_cents=2000, profile="standard")
     # empty_repo.add_wallet(alice)
     # empty_repo.add_wallet(bob)
+    alice = Wallet(student_id="alice.epita", balance_cents=5000, profile="boursier")
+    bob = Wallet(student_id="bob.epita", balance_cents=2000, profile="standard")
+    empty_repo.add_wallet(alice)
+    empty_repo.add_wallet(bob)
     yield empty_repo
